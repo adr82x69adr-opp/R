@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Happy Rose Day</title>
+
+<!-- Patrick Hand font -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+/* ===== SEAMLESS BACKGROUND (NO COLOR DIVISION EVER) ===== */
+html {
+    min-height: 100%;
+    background: linear-gradient(
+        180deg,
+        #ffd6e8 0%,
+        #ffb3cf 40%,
+        #ff9abf 70%,
+        #ff7aa2 100%
+    );
+    background-attachment: fixed;
+}
+
+/* Global */
+* {
+    box-sizing: border-box;
+    font-family: 'Patrick Hand', cursive;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* ===== CONTENT ===== */
+h1 {
+    font-size: 5rem;
+    color: #b0003a;
+    margin: 0;
+    text-shadow: 0 0 25px rgba(255,255,255,0.7);
+    animation: glow 2s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+.rose {
+    font-size: 9rem;
+    margin: 20px 0;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255, 0, 90, 0.7));
+    z-index: 2;
+}
+
+p {
+    font-size: 2rem;
+    color: #5a001e;
+    max-width: 720px;
+    line-height: 1.6;
+    margin: 20px;
+    z-index: 2;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 1.4rem;
+    opacity: 0.85;
+    pointer-events: none;
+    animation: rise linear infinite;
+    z-index: 1;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes rise {
+    to {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 35px #ffd1dc; }
+}
+</style>
+</head>
+
+<body>
+
+<h1> Happy Rose Day My Love</h1>
+
+<div class="rose">🌹</div>
+
+<p>
+    Here’s a rose for you ❤️<br>
+    Sorry for annoying you sometimes…<br>
+    I love you a lotttt 💕<br>
+    
+</p>
+
+<!-- ===== FLOATING HEARTS SCRIPT ===== -->
+<script>
+const hearts = ["❤️", "💖", "💗", "💕", "💞"];
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    heart.style.fontSize = (1 + Math.random() * 1.5) + "rem";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html>
